@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crewai-companystack"
+version = "0.1.0"
+description = "CrewAI tools for the CompanyStack API: search UK companies and read company profiles, officers and persons with significant control from the Companies House register."
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CompanyStack Limited", email = "support@companystack.co.uk" }]
+keywords = ["crewai", "companystack", "companies-house", "uk", "company-data", "tools"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+dependencies = [
+  "crewai>=1.0,<2",
+  "httpx>=0.25,<1",
+  "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://companystack.co.uk/developers"
+Repository = "https://github.com/CompanyStackLtd/crewai-companystack"
+Issues = "https://github.com/CompanyStackLtd/crewai-companystack/issues"
+Documentation = "https://companystack.co.uk/docs"
+"Free API key" = "https://companystack.co.uk/signup"
+
+[tool.hatch.build.targets.wheel]
+packages = ["crewai_companystack"]
+
+[tool.hatch.build.targets.sdist]
+include = ["crewai_companystack", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
